@@ -70,7 +70,7 @@ func (m *mongoDatabase) AddUser(u *User) error {
 
 func (m *mongoDatabase) GetUser(userID string) (*User, error) {
 	var user User
-	res := m.photos.FindOne(context.Background(), bson.D{{Key: "id", Value: userID}})
+	res := m.profiles.FindOne(context.Background(), bson.D{{Key: "id", Value: userID}})
 	if err := res.Decode(&user); err != nil {
 		return nil, errors.Wrap(err, "get user")
 	}
